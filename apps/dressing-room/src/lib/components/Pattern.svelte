@@ -1,5 +1,5 @@
 <script lang="ts">
-export let prefix: string = '';
+let { prefix = '' }: { prefix?: string } = $props();
 </script>
 
 <defs>

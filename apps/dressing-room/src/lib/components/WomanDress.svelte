@@ -3,7 +3,7 @@ import { onMount } from 'svelte'
 import Pattern from "./Pattern.svelte";
 import { pickPatternId } from '../utils/patterns';
 
-let pattern = 'stripes'
+let pattern = $state('stripes')
 
 const prefix = `shirt-${Math.random().toString(36).slice(2)}-`
 

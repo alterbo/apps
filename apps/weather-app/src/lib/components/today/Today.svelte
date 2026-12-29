@@ -9,14 +9,14 @@
 	import type { Today as TodayModel, TodayApiResponse } from '../../types/today';
 	import { route } from '../../store/router';
 
-	let today: TodayModel | undefined;
-	let loading = false;
-	let error: string | undefined;
+	let today: TodayModel | undefined = $state();
+	let loading = $state(false);
+	let error: string | undefined = $state();
 
-	$: locationId = $route.locationId;
-	$: location = locations.find((l) => l.url === locationId);
-	$: lat = location?.lat;
-	$: lon = location?.lon;
+	const locationId = $derived($route.locationId);
+	const location = $derived(locations.find((l) => l.url === locationId));
+	const lat = $derived(location?.lat);
+	const lon = $derived(location?.lon);
 
 	const fetchToday = async (latitude: number, longitude: number) => {
 		loading = true;
@@ -35,13 +35,13 @@
 	};
 
 	let lastFetchKey = '';
-	$: {
+	$effect(() => {
 		const key = lat != null && lon != null ? `${lat},${lon}` : '';
 		if (key && key !== lastFetchKey) {
 			lastFetchKey = key;
 			fetchToday(lat!, lon!);
 		}
-	}
+	});
 </script>
 
 {#if location}

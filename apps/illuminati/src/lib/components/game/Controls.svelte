@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { GameState } from '$lib/state/game.svelte.js';
+	import type { GameState } from '#lib/state/game.svelte.js';
 
 	let { game, onmove }: {
 		game: GameState;
@@ -29,7 +29,7 @@
 
 <div class="controls">
 	{#each dirs as { dir, label, symbol }}
-		{@const enabled = game.canMove(dir)}
+		{const enabled = $derived(game.canMove(dir))}
 		<button
 			class="ctrl-btn {dir}"
 			disabled={!enabled}

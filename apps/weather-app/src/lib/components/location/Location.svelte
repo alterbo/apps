@@ -15,7 +15,7 @@
         <a
             class={styles.link}
             href={hrefFor(location.url)}
-            on:click={(e) => navigateLink(e, hrefFor(location.url))}
+            onclick={(e) => navigateLink(e, hrefFor(location.url))}
         >
             <span>{location.role}</span>
             <span>{location.label}</span>

@@ -1,6 +1,5 @@
 <script lang="ts">
-  export let className = '';
-  export let style = '';
+  let { className = '', style = '' } = $props()
 </script>
 
 <svg

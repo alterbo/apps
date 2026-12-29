@@ -22,24 +22,24 @@
 
     type PathPoint = { x: number; y: number; angle: number };
 
-    let sceneState: SceneState = 'idle';
+    let sceneState: SceneState = $state('idle');
     let smokePathEl: SVGPathElement;
     let smokePathLength = 1;
-    let smokeParticles: SmokeParticle[] = [];
-    let burnBlocks: BurnBlock[] = [];
-    let pathPoints: PathPoint[] = [];
-    let animationsEnabled = true;
-    let staticSmokeSlots: { progress: number; colorPhase: number }[] = [];
+    let smokeParticles: SmokeParticle[] = $state([]);
+    let burnBlocks: BurnBlock[] = $state([]);
+    let pathPoints: PathPoint[] = $state.raw([]);
+    let animationsEnabled = $state(true);
+    let staticSmokeSlots: { progress: number; colorPhase: number }[] = $state([]);
     let staticColorTimer = 0;
     const staticColorInterval = 1.5;
 
-    let frameId = 0;
+    let frameId = $state(0);
     let particleId = 0;
     let spawnAccumulator = 0;
     let lastTs = 0;
     let simAccumulator = 0;
-    let animPhase = 0;
-    let smokingElapsedMs = 0;
+    let animPhase = $state(0);
+    let smokingElapsedMs = $state(0);
 
     let idleStartedAt = 0;
     const idleEmitLimitMs = 30_000;
@@ -61,15 +61,19 @@
     const GRAY_HEX: string[] = HEX.map(h => `#${h}${h}${h}`);
 
     // No-anim: show all blocks instantly on click, nothing in between
-    $: burnActiveCountNow = sceneState === 'smoking'
-        ? (animationsEnabled ? burnActiveCount(smokingElapsedMs) : burnBlocksMax)
-        : 0;
+    const burnActiveCountNow = $derived(
+        sceneState === 'smoking'
+            ? (animationsEnabled ? burnActiveCount(smokingElapsedMs) : burnBlocksMax)
+            : 0
+    );
 
     // Restart animation loop when animations are re-enabled while loop is stopped
-    $: if (animationsEnabled && !frameId) {
-        idleStartedAt = performance.now();
-        startLoop();
-    }
+    $effect(() => {
+        if (animationsEnabled && !frameId) {
+            idleStartedAt = performance.now();
+            startLoop();
+        }
+    });
 
     function clamp(value: number, min: number, max: number): number {
         return Math.min(max, Math.max(min, value));
@@ -93,15 +97,16 @@
 
     function buildPathLookup(): void {
         const samples = 300;
-        pathPoints = [];
+        const points: PathPoint[] = [];
         for (let i = 0; i <= samples; i++) {
             const t = i / samples;
             const len = smokePathLength * t;
             const point = smokePathEl.getPointAtLength(len);
             const next = smokePathEl.getPointAtLength(Math.min(len + 2, smokePathLength));
             const angle = (Math.atan2(next.y - point.y, next.x - point.x) * 180) / Math.PI;
-            pathPoints.push({ x: point.x, y: point.y, angle });
+            points.push({ x: point.x, y: point.y, angle });
         }
+        pathPoints = points;
     }
 
     function smokeColor(progress: number, colorPhase: number): string {
@@ -164,8 +169,6 @@
         lastTs = ts;
 
         const step = animationsEnabled ? 1 / 24 : 1 / 4;
-        let dirty = false;
-
         simAccumulator += dt;
         while (simAccumulator >= step) {
             animPhase += step;
@@ -215,12 +218,10 @@
                 if (writeIdx < smokeParticles.length) {
                     smokeParticles.length = writeIdx;
                 }
-                if (smokeParticles.length > 0) dirty = true;
             } else {
                 // Clear any leftover particles from a previous animated session
                 if (smokeParticles.length > 0) {
                     smokeParticles = [];
-                    dirty = true;
                 }
                 // Update static slot colors on a slow cadence
                 staticColorTimer += step;
@@ -234,11 +235,6 @@
             }
 
             simAccumulator -= step;
-        }
-
-        // Single reactive trigger per frame instead of per sim-step
-        if (dirty) {
-            smokeParticles = smokeParticles;
         }
 
         // Stop loop when nothing to animate
@@ -299,10 +295,9 @@
         <p>I have quit smoking! Alberto Ferrero, March 2026.</p>
     </hgroup>
 
-    <div class="scene" class:smoking={sceneState === 'smoking'}>
+    <div class={['scene', { smoking: sceneState === 'smoking' }]}>
         <svg
-            class:smoking={sceneState === 'smoking'}
-            class:anim-off={!animationsEnabled}
+            class={{ smoking: sceneState === 'smoking', 'anim-off': !animationsEnabled }}
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 1000 1000"
@@ -318,9 +313,9 @@
             {#if sceneState === 'smoking'}
                 <g class="burn-layer">
                     {#each burnBlocks.slice(0, burnActiveCountNow) as block, index}
-                        {@const x = burnStartX + index * burnTextStep}
-                        {@const y = burnY}
-                        {@const color = burnColor(index, block)}
+                        {const x = $derived(burnStartX + index * burnTextStep)}
+                        {const y = $derived(burnY)}
+                        {const color = $derived(burnColor(index, block))}
                         <text
                             x={x}
                             y={y}
@@ -354,13 +349,13 @@
             <g class="smoke-particles" opacity={animationsEnabled && sceneState === 'smoking' ? 0.35 : 1}>
                 {#if animationsEnabled}
                     {#each smokeParticles as particle (particle.id)}
-                        {@const pathPoint = pointOnSmokePath(particle.progress)}
-                        {@const shiftedY = pathPoint.y + smokePathTranslateY(particle.progress)}
-                        {@const drift =
+                        {const pathPoint = $derived(pointOnSmokePath(particle.progress))}
+                        {const shiftedY = $derived(pathPoint.y + smokePathTranslateY(particle.progress))}
+                        {const drift = $derived(
                             Math.sin(animPhase * particle.driftFreq * Math.PI * 2 + particle.driftPhase) *
                             particle.driftAmp *
-                            (0.25 + particle.progress)}
-                        {@const color = smokeColor(particle.progress, particle.colorPhase)}
+                            (0.25 + particle.progress))}
+                        {const color = $derived(smokeColor(particle.progress, particle.colorPhase))}
                         <text
                             x={pathPoint.x + drift}
                             y={shiftedY}
@@ -377,9 +372,9 @@
                     {/each}
                 {:else}
                     {#each staticSmokeSlots as slot}
-                        {@const pathPoint = pointOnSmokePath(slot.progress)}
-                        {@const shiftedY = pathPoint.y + smokePathTranslateY(slot.progress)}
-                        {@const color = smokeColor(slot.progress, slot.colorPhase)}
+                        {const pathPoint = $derived(pointOnSmokePath(slot.progress))}
+                        {const shiftedY = $derived(pathPoint.y + smokePathTranslateY(slot.progress))}
+                        {const color = $derived(smokeColor(slot.progress, slot.colorPhase))}
                         <text
                             x={pathPoint.x}
                             y={shiftedY}
@@ -404,7 +399,7 @@
             <input type="checkbox" bind:checked={animationsEnabled} />
             Animations
         </label>
-        <button type="button" on:click={triggerSmoke}>Smoke</button>
+        <button type="button" onclick={triggerSmoke}>Smoke</button>
     </div>
 </main>
 

@@ -3,6 +3,9 @@
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
@@ -12,9 +15,10 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-netlify": "^6.0.4",
-		"@sveltejs/kit": "^2.57.0",
-		"@sveltejs/vite-plugin-svelte": "^7.0.0",
-		"svelte": "^5.55.2"
+		"@sveltejs/adapter-netlify": "^7.1.2",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/ts-content-mapper": "latest",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"svelte": "^5.63.0"
 	}
 }

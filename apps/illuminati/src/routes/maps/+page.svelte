@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 	import { goto } from '$app/navigation';
-	import MapCard from '$lib/components/MapCard.svelte';
-	import type { MapsState } from '$lib/state/maps.svelte.js';
+	import MapCard from '#lib/components/MapCard.svelte';
+	import type { MapsState } from '#lib/state/maps.svelte.js';
 
 	const mapsState = getContext<MapsState>('maps');
 </script>

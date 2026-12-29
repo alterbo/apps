@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [svelte()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "src"),
+      "@": path.resolve(import.meta.url, "src"),
     },
   },
   server: { proxy: { '/.netlify/functions': 'http://localhost:8888' } }

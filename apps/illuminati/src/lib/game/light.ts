@@ -1,4 +1,4 @@
-import type { Pos } from '$lib/game/grid.js';
+import type { Pos } from '#lib/game/grid.js';
 
 /** Returns set of "x,y" keys within isometric Manhattan distance. */
 export function getSectorsInRange(

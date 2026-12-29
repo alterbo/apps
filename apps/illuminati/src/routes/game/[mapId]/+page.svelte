@@ -2,15 +2,15 @@
 	import { page } from '$app/state';
 	import { getContext, onMount, onDestroy } from 'svelte';
 	import { goto } from '$app/navigation';
-	import GameBoard from '$lib/components/game/GameBoard.svelte';
-	import Controls from '$lib/components/game/Controls.svelte';
-	import ScoreHUD from '$lib/components/game/ScoreHUD.svelte';
-	import type { GameState } from '$lib/state/game.svelte.js';
-	import type { PreferencesState } from '$lib/state/preferences.svelte.js';
-	import { cityStreets } from '$lib/game/maps/city-streets.js';
-	import { forest } from '$lib/game/maps/forest.js';
-	import { industrial } from '$lib/game/maps/industrial.js';
-	import type { MapData } from '$lib/game/maps/city-streets.js';
+	import GameBoard from '#lib/components/game/GameBoard.svelte';
+	import Controls from '#lib/components/game/Controls.svelte';
+	import ScoreHUD from '#lib/components/game/ScoreHUD.svelte';
+	import type { GameState } from '#lib/state/game.svelte.js';
+	import type { PreferencesState } from '#lib/state/preferences.svelte.js';
+	import { cityStreets } from '#lib/game/maps/city-streets.js';
+	import { forest } from '#lib/game/maps/forest.js';
+	import { industrial } from '#lib/game/maps/industrial.js';
+	import type { MapData } from '#lib/game/maps/city-streets.js';
 
 	const game = getContext<GameState>('game');
 	const prefs = getContext<PreferencesState>('preferences');

@@ -5,10 +5,11 @@
 	import Center from './Center.svelte';
 	import Mountain from './Mountain.svelte';
 
-	export let name: string;
+	let { name }: { name: string } = $props();
 
-	$: LocationComponent =
-		name === 'beach' ? Beach : name === 'center' ? Center : name === 'mountain' ? Mountain : null;
+	const LocationComponent = $derived(
+		name === 'beach' ? Beach : name === 'center' ? Center : name === 'mountain' ? Mountain : null
+	);
 </script>
 
 <svg
@@ -18,6 +19,6 @@
 	xmlns="http://www.w3.org/2000/svg"
 >
 	{#if LocationComponent}
-		<svelte:component this={LocationComponent} />
+		<LocationComponent />
 	{/if}
 </svg>

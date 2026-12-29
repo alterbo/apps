@@ -9,10 +9,10 @@
 	import Snow from '../weather-conditions/Snow.svelte';
 	import Thunderstorm from '../weather-conditions/Thunderstorm.svelte';
 
-	export let name: string;
+	let { name }: { name: string } = $props();
 
-	$: id = Number(name);
-	$: Condition =
+	const id = $derived(Number(name));
+	const Condition = $derived(
 		id >= 200 && id < 300
 			? Thunderstorm
 			: id >= 300 && id < 400
@@ -27,11 +27,12 @@
 								? Clear
 								: id >= 801 && id <= 804
 									? Clouds
-									: null;
+									: null
+	);
 </script>
 
 <svg class={styles.image} viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg">
 	{#if Condition}
-		<svelte:component this={Condition} />
+		<Condition />
 	{/if}
 </svg>

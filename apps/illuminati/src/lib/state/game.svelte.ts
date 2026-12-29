@@ -1,6 +1,6 @@
-import type { Pos } from '$lib/game/grid.js';
-import type { MapData, SectorType } from '$lib/game/maps/city-streets.js';
-import { getSectorsInRange, getLightIntensity } from '$lib/game/light.js';
+import type { Pos } from '#lib/game/grid.js';
+import type { MapData, SectorType } from '#lib/game/maps/city-streets.js';
+import { getSectorsInRange, getLightIntensity } from '#lib/game/light.js';
 
 export type { Pos };
 

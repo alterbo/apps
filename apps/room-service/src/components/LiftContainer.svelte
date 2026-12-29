@@ -1,7 +1,5 @@
 <script lang="ts">
-    export let className
-    export let liftContainer
-
+    let { className, liftContainer } = $props()
 </script>
 
 <div class={ className }>

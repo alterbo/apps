@@ -55,14 +55,14 @@
         destroyRoomService()
     })
 
-    $: liftPosition = setCurrentPosition($current, floors.length, $height)
+    const liftPosition = $derived(setCurrentPosition($current, floors.length, $height))
 </script>
 
 <main class="gap-3 grid grid-cols-2 grid-rows-layout h-screen px-3 w-full">
     <div class="col-span-2 py-7">
         <Header />
     </div>
-    <div use:elementRef class="mb-10 ml-auto justify-self-stretch">
+    <div {@attach elementRef} class="mb-10 ml-auto justify-self-stretch">
         <Building>
             {#snippet building()}
                 <FloorsContainer

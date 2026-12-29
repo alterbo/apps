@@ -1,32 +1,32 @@
 <script lang="ts">
 	import { route, navigateLink } from '../store/router';
 
-	$: locationId = $route.locationId;
-	$: locationPath = `/${locationId}`;
-	$: weekPath = `/week/${locationId}`;
-	$: todayPath = `/today/${locationId}`;
+	const locationId = $derived($route.locationId);
+	const locationPath = $derived(`/${locationId}`);
+	const weekPath = $derived(`/week/${locationId}`);
+	const todayPath = $derived(`/today/${locationId}`);
 
-	$: locationActive = $route.view === 'location';
-	$: weekActive = $route.view === 'week';
-	$: todayActive = $route.view === 'today';
+	const locationActive = $derived($route.view === 'location');
+	const weekActive = $derived($route.view === 'week');
+	const todayActive = $derived($route.view === 'today');
 </script>
 
 <nav>
   <a
     href={locationPath}
-    on:click={(e) => navigateLink(e, locationPath)}
+    onclick={(e) => navigateLink(e, locationPath)}
     class={locationActive ? 'navlink active' : 'navlink'}
     aria-current={locationActive ? 'page' : undefined}
   >Location</a>
   <a
     href={weekPath}
-    on:click={(e) => navigateLink(e, weekPath)}
+    onclick={(e) => navigateLink(e, weekPath)}
     class={weekActive ? 'navlink active' : 'navlink'}
     aria-current={weekActive ? 'page' : undefined}
   >Week</a>
   <a
     href={todayPath}
-    on:click={(e) => navigateLink(e, todayPath)}
+    onclick={(e) => navigateLink(e, todayPath)}
     class={todayActive ? 'navlink active' : 'navlink'}
     aria-current={todayActive ? 'page' : undefined}
   >Today</a>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { MapEntry } from '$lib/state/maps.svelte.js';
+	import type { MapEntry } from '#lib/state/maps.svelte.js';
 
 	let { map, onclick }: { map: MapEntry; onclick?: () => void } = $props();
 </script>

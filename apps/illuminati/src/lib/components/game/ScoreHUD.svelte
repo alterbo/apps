@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { GameState } from '$lib/state/game.svelte.js';
+	import type { GameState } from '#lib/state/game.svelte.js';
 
 	let { game }: { game: GameState } = $props();
 </script>

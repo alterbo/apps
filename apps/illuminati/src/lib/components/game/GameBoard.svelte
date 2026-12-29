@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { toIso, tileDiamond, TILE_W, TILE_H } from '$lib/game/grid.js';
-	import type { GameState } from '$lib/state/game.svelte.js';
-	import type { BuildingDef } from '$lib/game/maps/city-streets.js';
+	import { toIso, tileDiamond, TILE_W, TILE_H } from '#lib/game/grid.js';
+	import type { GameState } from '#lib/state/game.svelte.js';
+	import type { BuildingDef } from '#lib/game/maps/city-streets.js';
 	import BulbCharacter from './BulbCharacter.svelte';
 	import HandEnemy from './HandEnemy.svelte';
 	import Building from './Building.svelte';
@@ -137,7 +137,7 @@
 
 	<!-- isometric diamond light rings -->
 	{#each Array(lightRange) as _, i}
-		{@const dist = i + 1}
+		{const dist = $derived(i + 1)}
 		<path
 			d={isoRingPath(bulbIso.sx, bulbIso.sy, dist)}
 			fill="none"
@@ -152,8 +152,8 @@
 	<!-- depth-sorted entities -->
 	{#each sortedEntities as entity (entity.kind + '-' + (entity.data.id ?? entity.data.x + ',' + entity.data.y))}
 		{#if entity.kind === 'building'}
-			{@const b = entity.data as BuildingDef}
-			{@const li = buildingLightIntensity(b)}
+			{const b = $derived(entity.data as BuildingDef)}
+			{const li = $derived(buildingLightIntensity(b))}
 			{#if b.kind === 'tree'}
 				<Tree building={b} lightIntensity={li} />
 			{:else if b.kind === 'factory'}

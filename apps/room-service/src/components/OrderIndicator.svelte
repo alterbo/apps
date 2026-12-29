@@ -1,5 +1,5 @@
 <script lang="ts">
-    export let light: string = 'white'
+    let { light = 'white' }: { light?: string } = $props()
 </script>
 
 <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">

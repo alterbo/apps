@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { toIso } from '$lib/game/grid.js';
-	import type { Hand } from '$lib/state/game.svelte.js';
+	import { toIso } from '#lib/game/grid.js';
+	import type { Hand } from '#lib/state/game.svelte.js';
 
 	let { hand, animate = true, oncomplete }: {
 		hand: Hand;
@@ -36,9 +36,7 @@
 
 {#if visible}
 <g
-	class="enemy-pyramid"
-	class:animate
-	class:fleeing={hand.state === 'fleeing'}
+	class={['enemy-pyramid', { animate, fleeing: hand.state === 'fleeing' }]}
 	style:transform="translate({pos.sx}px, {pos.sy}px)"
 	ontransitionend={onTransitionEnd}
 >

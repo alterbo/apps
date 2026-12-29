@@ -1,11 +1,11 @@
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
-	import '$lib/styles/tokens.css';
-	import '$lib/styles/global.css';
+	import favicon from '#lib/assets/favicon.svg';
+	import '#lib/styles/tokens.css';
+	import '#lib/styles/global.css';
 	import { setContext } from 'svelte';
-	import { createPreferences } from '$lib/state/preferences.svelte.js';
-	import { createMapsState } from '$lib/state/maps.svelte.js';
-	import { createGameState } from '$lib/state/game.svelte.js';
+	import { createPreferences } from '#lib/state/preferences.svelte.js';
+	import { createMapsState } from '#lib/state/maps.svelte.js';
+	import { createGameState } from '#lib/state/game.svelte.js';
 
 	let { children } = $props();
 

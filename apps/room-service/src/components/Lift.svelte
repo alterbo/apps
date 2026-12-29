@@ -1,6 +1,5 @@
 <script lang="ts">
-export let position: number
-export let duration: number
+let { position, duration }: { position: number; duration: number } = $props()
 const style = { 'height': 'calc(100% / 8)' }
 </script>
 

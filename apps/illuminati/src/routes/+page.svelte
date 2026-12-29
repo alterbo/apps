@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
-	import Logo from '$lib/components/Logo.svelte';
-	import type { PreferencesState } from '$lib/state/preferences.svelte.js';
+	import Logo from '#lib/components/Logo.svelte';
+	import type { PreferencesState } from '#lib/state/preferences.svelte.js';
 
 	const prefs = getContext<PreferencesState>('preferences');
 </script>

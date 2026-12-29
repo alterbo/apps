@@ -7,12 +7,12 @@
 	import DayImage from '../layout/DayImage.svelte';
 	import { route } from '../../store/router';
 
-	let week: Forecast[] = [];
+	let week: Forecast[] = $state.raw([]);
 
-	$: locationId = $route.locationId;
-	$: location = locations.find((l) => l.url === locationId);
-	$: lat = location?.lat;
-	$: lon = location?.lon;
+	const locationId = $derived($route.locationId);
+	const location = $derived(locations.find((l) => l.url === locationId));
+	const lat = $derived(location?.lat);
+	const lon = $derived(location?.lon);
 
 	const fetchWeek = async (latitude: number, longitude: number) => {
 		const response = await fetch(
@@ -64,21 +64,23 @@
 		return sortedWeather.slice(0, 3).map(([weatherId]) => weatherId.toString());
 	};
 
-	$: groupedDays = groupForecastsByDay(week);
-	$: dailyForecasts = groupedDays.map((day): DailyForecast => {
-		const [maxTemp, minTemp] = getMaxMinTemperature(day.forecasts);
-		const dominantWeather = getDominantWeatherConditions(day.forecasts);
-		return { date: day.label, maxTemp, minTemp, dominantWeather };
-	});
+	const groupedDays = $derived(groupForecastsByDay(week));
+	const dailyForecasts = $derived(
+		groupedDays.map((day): DailyForecast => {
+			const [maxTemp, minTemp] = getMaxMinTemperature(day.forecasts);
+			const dominantWeather = getDominantWeatherConditions(day.forecasts);
+			return { date: day.label, maxTemp, minTemp, dominantWeather };
+		})
+	);
 
 	let lastFetchKey = '';
-	$: {
+	$effect(() => {
 		const key = lat != null && lon != null ? `${lat},${lon}` : '';
 		if (key && key !== lastFetchKey) {
 			lastFetchKey = key;
 			fetchWeek(lat!, lon!);
 		}
-	}
+	});
 </script>
 
 {#if location}

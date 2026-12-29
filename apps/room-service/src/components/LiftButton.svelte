@@ -1,7 +1,9 @@
 <script lang="ts">
-  export let no: number
-  export let current: number
-  export let liftTo: (floor: number) => void
+  let { no, current, liftTo }: {
+    no: number
+    current: number
+    liftTo: (floor: number) => void
+  } = $props()
 </script>
 
 <button

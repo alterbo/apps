@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { toIso, TILE_W, TILE_H } from '$lib/game/grid.js';
+	import { toIso, TILE_W, TILE_H } from '#lib/game/grid.js';
 
 	let { x, y, animate = true }: { x: number; y: number; animate?: boolean } = $props();
 
@@ -41,19 +41,16 @@
 </script>
 
 <g
-	class="pyramid"
-	class:animate
-	class:landing={landing && animate}
-	class:moving={moving && animate}
+	class={['pyramid', { animate, landing: landing && animate, moving: moving && animate }]}
 	style:transform="translate({pos.sx}px, {pos.sy}px)"
 >
 	<!-- radiating shine lines (behind pyramid) -->
 	{#each rays as [angle, r1, r2], i}
-		{@const rad = angle * Math.PI / 180}
-		{@const x1 = Math.cos(rad) * r1}
-		{@const y1 = Math.sin(rad) * r1 - 4}
-		{@const x2 = Math.cos(rad) * r2}
-		{@const y2 = Math.sin(rad) * r2 - 4}
+		{const rad = $derived(angle * Math.PI / 180)}
+		{const x1 = $derived(Math.cos(rad) * r1)}
+		{const y1 = $derived(Math.sin(rad) * r1 - 4)}
+		{const x2 = $derived(Math.cos(rad) * r2)}
+		{const y2 = $derived(Math.sin(rad) * r2 - 4)}
 		<line
 			{x1} {y1} {x2} {y2}
 			stroke="var(--glow-color)"

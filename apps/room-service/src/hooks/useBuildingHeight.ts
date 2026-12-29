@@ -1,7 +1,7 @@
 import { writable, type Readable } from 'svelte/store'
 
 type ElementHeightReturn<T extends HTMLElement> = {
-    elementRef: (node: T) => { destroy(): void }
+    elementRef: (node: T) => () => void
     height: Readable<number>
 }
 
@@ -38,12 +38,10 @@ export function useElementHeight<T extends HTMLElement>(): ElementHeightReturn<T
             window.addEventListener('resize', scheduleUpdate)
         }
 
-        return {
-            destroy() {
-                if (rafId !== null) window.cancelAnimationFrame(rafId)
-                if (!resizeObserver) window.removeEventListener('resize', scheduleUpdate)
-                resizeObserver?.disconnect()
-            }
+        return () => {
+            if (rafId !== null) window.cancelAnimationFrame(rafId)
+            if (!resizeObserver) window.removeEventListener('resize', scheduleUpdate)
+            resizeObserver?.disconnect()
         }
     }
 

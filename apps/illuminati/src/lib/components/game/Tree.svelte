@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { toIso, TILE_W, TILE_H } from '$lib/game/grid.js';
-	import type { BuildingDef } from '$lib/game/maps/city-streets.js';
+	import { toIso, TILE_W, TILE_H } from '#lib/game/grid.js';
+	import type { BuildingDef } from '#lib/game/maps/city-streets.js';
 
 	let { building, lightIntensity = 0 }: { building: BuildingDef; lightIntensity?: number } = $props();
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  export let count: number
+  let { count }: { count: number } = $props()
 </script>
 
 <div class="bg-white dark:bg-black flex items-center p-3">
